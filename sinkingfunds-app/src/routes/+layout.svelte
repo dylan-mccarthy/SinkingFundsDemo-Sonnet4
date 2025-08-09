@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '../app.css';
-	import { AppShell, AppBar } from '@skeletonlabs/skeleton';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	
@@ -24,61 +23,58 @@
 	}
 </script>
 
-<AppShell>
-	<svelte:fragment slot="header">
-		<AppBar>
-			<svelte:fragment slot="lead">
-				<div class="flex items-center space-x-4">
-					<button class="btn-icon variant-filled-primary" onclick={() => goto('/')}>
-						💰
+<div class="h-full flex flex-col">
+	<!-- Header -->
+	<header class="bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+		<div class="flex items-center justify-between">
+			<div class="flex items-center space-x-4">
+				<button class="btn-icon bg-blue-600 text-white hover:bg-blue-700" onclick={() => goto('/')}>
+					💰
+				</button>
+				<h1 class="text-xl font-bold">Sinking Funds Manager</h1>
+			</div>
+			<nav class="hidden md:flex items-center space-x-4">
+				{#each navItems as item}
+					<button 
+						class="btn {isActiveRoute(item.href) ? 'btn-primary' : 'btn-ghost'}"
+						onclick={() => goto(item.href)}
+					>
+						<span class="mr-2">{item.icon}</span>
+						{item.label}
 					</button>
-					<h1 class="text-xl font-bold">Sinking Funds Manager</h1>
-				</div>
-			</svelte:fragment>
-			<svelte:fragment slot="trail">
-				<div class="hidden md:flex items-center space-x-4">
-					{#each navItems as item}
-						<button 
-							class="btn {isActiveRoute(item.href) ? 'variant-filled-primary' : 'variant-ghost-surface'}"
-							onclick={() => goto(item.href)}
-						>
-							<span class="mr-2">{item.icon}</span>
-							{item.label}
-						</button>
-					{/each}
-				</div>
-			</svelte:fragment>
-		</AppBar>
-	</svelte:fragment>
-
-	<svelte:fragment slot="sidebarLeft">
-		<div class="w-64 h-full bg-surface-100-800-token border-r border-surface-300-600-token md:hidden">
-			<nav class="list-nav p-4">
-				<ul>
-					{#each navItems as item}
-						<li>
-							<a 
-								href={item.href}
-								class="option {isActiveRoute(item.href) ? 'variant-filled-primary' : ''}"
-							>
-								<span class="mr-3">{item.icon}</span>
-								<span class="flex-auto">{item.label}</span>
-							</a>
-						</li>
-					{/each}
-				</ul>
+				{/each}
 			</nav>
 		</div>
-	</svelte:fragment>
+	</header>
 
-	<!-- Main content -->
-	<div class="container mx-auto p-8 space-y-8 h-full">
-		{@render children()}
+	<!-- Mobile Navigation (hidden by default, can be shown with JS later) -->
+	<div class="md:hidden bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-gray-700">
+		<nav class="px-4 py-2">
+			<div class="flex flex-wrap gap-2">
+				{#each navItems as item}
+					<a 
+						href={item.href}
+						class="btn text-sm {isActiveRoute(item.href) ? 'btn-primary' : 'btn-ghost'}"
+					>
+						<span class="mr-1 text-xs">{item.icon}</span>
+						<span>{item.label}</span>
+					</a>
+				{/each}
+			</div>
+		</nav>
 	</div>
 
-	<svelte:fragment slot="pageFooter">
-		<div class="text-center text-sm text-surface-500 py-4">
+	<!-- Main content -->
+	<main class="flex-1 overflow-auto">
+		<div class="container mx-auto p-8 space-y-8 max-w-7xl">
+			{@render children()}
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="bg-white dark:bg-slate-800 border-t border-gray-200 dark:border-gray-700">
+		<div class="text-center text-sm text-gray-500 py-4">
 			<p>&copy; 2025 Sinking Funds Manager. Track your spending, build your savings.</p>
 		</div>
-	</svelte:fragment>
-</AppShell>
+	</footer>
+</div>

@@ -11,8 +11,5 @@ export default {
 				'fira-mono': ['Fira Mono', 'monospace']
 			}
 		}
-	},
-	plugins: [
-		require('@skeletonlabs/tw-plugin')
-	]
+	}
 };
