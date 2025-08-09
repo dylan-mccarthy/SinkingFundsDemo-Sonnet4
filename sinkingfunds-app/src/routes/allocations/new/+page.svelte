@@ -1,0 +1,151 @@
+<script lang="ts">
+	import { formatCurrency } from '$lib/types';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+	
+	// Form state
+	let selectedFundId = '';
+	let allocationMode = 'FIXED';
+	let fixedAmount = 0;
+	let percentAmount = 10.0;
+	let priority = 1;
+</script>
+
+<svelte:head>
+	<title>Create Allocation Rule - Sinking Funds Manager</title>
+</svelte:head>
+
+<div class="space-y-6">
+	<div class="flex items-center space-x-4">
+		<a href="/allocations" class="btn btn-ghost">← Back</a>
+		<h1 class="h1">Create Allocation Rule</h1>
+	</div>
+	
+	<div class="card p-6 max-w-2xl">
+		<form method="POST" action="?/createRule" class="space-y-6">
+			<!-- Fund Selection -->
+			<div>
+				<label for="fundId" class="label">Target Fund</label>
+				<select 
+					id="fundId"
+					name="fundId" 
+					bind:value={selectedFundId}
+					required
+					class="select"
+				>
+					<option value="">Select a fund...</option>
+					{#each data.funds as fund}
+						<option value={fund.id}>
+							{fund.icon ? fund.icon + ' ' : ''}{fund.name}
+						</option>
+					{/each}
+				</select>
+			</div>
+
+			<!-- Allocation Mode -->
+			<div>
+				<label class="label">Allocation Mode</label>
+				<div class="space-y-2">
+					<label class="flex items-center space-x-2">
+						<input 
+							type="radio" 
+							bind:group={allocationMode} 
+							value="FIXED"
+							name="mode"
+							class="checkbox"
+						/>
+						<span>Fixed Amount</span>
+					</label>
+					<label class="flex items-center space-x-2">
+						<input 
+							type="radio" 
+							bind:group={allocationMode} 
+							value="PERCENT"
+							name="mode"
+							class="checkbox"
+						/>
+						<span>Percentage of Deposit</span>
+					</label>
+				</div>
+			</div>
+
+			<!-- Fixed Amount Input -->
+			{#if allocationMode === 'FIXED'}
+				<div>
+					<label for="fixedAmount" class="label">Fixed Amount (in cents)</label>
+					<input 
+						id="fixedAmount"
+						type="number" 
+						name="fixedCents"
+						bind:value={fixedAmount}
+						min="0"
+						step="100"
+						required={allocationMode === 'FIXED'}
+						class="input"
+						placeholder="e.g., 50000 for $500.00"
+					/>
+					<p class="text-sm text-gray-500 mt-1">
+						Preview: {formatCurrency(fixedAmount)}
+					</p>
+				</div>
+			{/if}
+
+			<!-- Percentage Input -->
+			{#if allocationMode === 'PERCENT'}
+				<div>
+					<label for="percentAmount" class="label">Percentage of Deposit</label>
+					<input 
+						id="percentAmount"
+						type="number" 
+						name="percentBp"
+						bind:value={percentAmount}
+						min="0"
+						max="100"
+						step="0.1"
+						required={allocationMode === 'PERCENT'}
+						class="input"
+						placeholder="e.g., 25.5 for 25.5%"
+					/>
+					<p class="text-sm text-gray-500 mt-1">
+						Will allocate {percentAmount}% of each deposit
+					</p>
+					<!-- Hidden field to convert percentage to basis points -->
+					<input 
+						type="hidden" 
+						name="percentBp" 
+						value={Math.round(percentAmount * 100)}
+					/>
+				</div>
+			{/if}
+
+			<!-- Priority -->
+			<div>
+				<label for="priority" class="label">Priority</label>
+				<input 
+					id="priority"
+					type="number" 
+					name="priority"
+					bind:value={priority}
+					min="1"
+					required
+					class="input max-w-xs"
+					placeholder="1 = highest priority"
+				/>
+				<p class="text-sm text-gray-500 mt-1">
+					Lower numbers have higher priority. Rules are applied in priority order.
+				</p>
+			</div>
+
+			<!-- Submit -->
+			<div class="flex space-x-4">
+				<button type="submit" class="btn btn-primary">
+					Create Rule
+				</button>
+				<a href="/allocations" class="btn btn-ghost">
+					Cancel
+				</a>
+			</div>
+		</form>
+	</div>
+</div>
