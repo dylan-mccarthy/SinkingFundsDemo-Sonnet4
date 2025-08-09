@@ -16,6 +16,11 @@
 	];
 
 	function isActiveRoute(href: string) {
+		// Safety check for hydration - ensure page.url is available
+		if (!$page?.url?.pathname) {
+			return false;
+		}
+		
 		if (href === '/') {
 			return $page.url.pathname === '/';
 		}
