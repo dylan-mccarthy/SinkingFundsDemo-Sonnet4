@@ -4,12 +4,12 @@
 
 	let { data }: { data: PageData } = $props();
 	
-	// Form state
-	let selectedFundId = '';
-	let allocationMode = 'FIXED';
-	let fixedAmount = 0;
-	let percentAmount = 10.0;
-	let priority = 1;
+	// Form state - using $state for Svelte 5 reactivity
+	let selectedFundId = $state('');
+	let allocationMode = $state('FIXED');
+	let fixedAmount = $state(0);
+	let percentAmount = $state(10.0);
+	let priority = $state(1);
 </script>
 
 <svelte:head>
