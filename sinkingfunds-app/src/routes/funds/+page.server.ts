@@ -6,10 +6,7 @@ export const load = (async () => {
 		where: {
 			active: true
 		},
-		orderBy: [
-			{ displayOrder: 'asc' },
-			{ createdAt: 'asc' }
-		]
+		orderBy: [{ displayOrder: 'asc' }, { createdAt: 'asc' }]
 	});
 
 	return {

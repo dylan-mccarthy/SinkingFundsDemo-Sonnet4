@@ -18,9 +18,11 @@ export const load = (async () => {
 	});
 
 	// Get fund names for the transactions
-	const fundIds = [...new Set(recentTransactions.map(t => t.fundId).filter((id): id is string => id !== null))];
+	const fundIds = [
+		...new Set(recentTransactions.map((t) => t.fundId).filter((id): id is string => id !== null))
+	];
 	const fundMap = new Map();
-	
+
 	if (fundIds.length > 0) {
 		const transactionFunds = await prisma.fund.findMany({
 			where: {
@@ -33,8 +35,8 @@ export const load = (async () => {
 				name: true
 			}
 		});
-		
-		transactionFunds.forEach(fund => {
+
+		transactionFunds.forEach((fund) => {
 			fundMap.set(fund.id, fund.name);
 		});
 	}
@@ -48,7 +50,7 @@ export const load = (async () => {
 				fundId: fund.id
 			}
 		});
-		
+
 		const balance = transactions.reduce((sum, transaction) => {
 			switch (transaction.type) {
 				case 'INCOME':
@@ -62,12 +64,12 @@ export const load = (async () => {
 					return sum;
 			}
 		}, 0);
-		
+
 		totalBalance += balance;
 	}
 
 	// Format recent transactions for display
-	const formattedTransactions = recentTransactions.map(transaction => ({
+	const formattedTransactions = recentTransactions.map((transaction) => ({
 		id: transaction.id,
 		type: transaction.type,
 		amountCents: transaction.amountCents,

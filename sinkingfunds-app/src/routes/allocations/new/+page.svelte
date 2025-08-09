@@ -3,7 +3,7 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	
+
 	// Form state - using $state for Svelte 5 reactivity
 	let selectedFundId = $state('');
 	let allocationMode = $state('FIXED');
@@ -21,19 +21,13 @@
 		<a href="/allocations" class="btn btn-ghost">← Back</a>
 		<h1 class="h1">Create Allocation Rule</h1>
 	</div>
-	
+
 	<div class="card p-6 max-w-2xl">
 		<form method="POST" action="?/createRule" class="space-y-6">
 			<!-- Fund Selection -->
 			<div>
 				<label for="fundId" class="label">Target Fund</label>
-				<select 
-					id="fundId"
-					name="fundId" 
-					bind:value={selectedFundId}
-					required
-					class="select"
-				>
+				<select id="fundId" name="fundId" bind:value={selectedFundId} required class="select">
 					<option value="">Select a fund...</option>
 					{#each data.funds as fund}
 						<option value={fund.id}>
@@ -48,9 +42,9 @@
 				<label class="label">Allocation Mode</label>
 				<div class="space-y-2">
 					<label class="flex items-center space-x-2">
-						<input 
-							type="radio" 
-							bind:group={allocationMode} 
+						<input
+							type="radio"
+							bind:group={allocationMode}
 							value="FIXED"
 							name="mode"
 							class="checkbox"
@@ -58,9 +52,9 @@
 						<span>Fixed Amount</span>
 					</label>
 					<label class="flex items-center space-x-2">
-						<input 
-							type="radio" 
-							bind:group={allocationMode} 
+						<input
+							type="radio"
+							bind:group={allocationMode}
 							value="PERCENT"
 							name="mode"
 							class="checkbox"
@@ -74,9 +68,9 @@
 			{#if allocationMode === 'FIXED'}
 				<div>
 					<label for="fixedAmount" class="label">Fixed Amount (in cents)</label>
-					<input 
+					<input
 						id="fixedAmount"
-						type="number" 
+						type="number"
 						name="fixedCents"
 						bind:value={fixedAmount}
 						min="0"
@@ -95,9 +89,9 @@
 			{#if allocationMode === 'PERCENT'}
 				<div>
 					<label for="percentAmount" class="label">Percentage of Deposit</label>
-					<input 
+					<input
 						id="percentAmount"
-						type="number" 
+						type="number"
 						name="percentBp"
 						bind:value={percentAmount}
 						min="0"
@@ -111,20 +105,16 @@
 						Will allocate {percentAmount}% of each deposit
 					</p>
 					<!-- Hidden field to convert percentage to basis points -->
-					<input 
-						type="hidden" 
-						name="percentBp" 
-						value={Math.round(percentAmount * 100)}
-					/>
+					<input type="hidden" name="percentBp" value={Math.round(percentAmount * 100)} />
 				</div>
 			{/if}
 
 			<!-- Priority -->
 			<div>
 				<label for="priority" class="label">Priority</label>
-				<input 
+				<input
 					id="priority"
-					type="number" 
+					type="number"
 					name="priority"
 					bind:value={priority}
 					min="1"
@@ -139,12 +129,8 @@
 
 			<!-- Submit -->
 			<div class="flex space-x-4">
-				<button type="submit" class="btn btn-primary">
-					Create Rule
-				</button>
-				<a href="/allocations" class="btn btn-ghost">
-					Cancel
-				</a>
+				<button type="submit" class="btn btn-primary"> Create Rule </button>
+				<a href="/allocations" class="btn btn-ghost"> Cancel </a>
 			</div>
 		</form>
 	</div>

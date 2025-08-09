@@ -61,7 +61,7 @@
 
 	function getFundInfo(fundId: string | null) {
 		if (!fundId) return null;
-		return data.funds.find(fund => fund.id === fundId);
+		return data.funds.find((fund) => fund.id === fundId);
 	}
 </script>
 
@@ -98,16 +98,22 @@
 					{/each}
 				</select>
 			</div>
-			
+
 			<div>
 				<label for="type-filter" class="label">Type</label>
 				<select id="type-filter" class="select">
 					<option value="">All Types</option>
 					<option value="EXPENSE" selected={data.filters.type === 'EXPENSE'}>Expenses</option>
 					<option value="INCOME" selected={data.filters.type === 'INCOME'}>Income</option>
-					<option value="ALLOCATION" selected={data.filters.type === 'ALLOCATION'}>Allocations</option>
-					<option value="TRANSFER_OUT" selected={data.filters.type === 'TRANSFER_OUT'}>Transfers Out</option>
-					<option value="TRANSFER_IN" selected={data.filters.type === 'TRANSFER_IN'}>Transfers In</option>
+					<option value="ALLOCATION" selected={data.filters.type === 'ALLOCATION'}
+						>Allocations</option
+					>
+					<option value="TRANSFER_OUT" selected={data.filters.type === 'TRANSFER_OUT'}
+						>Transfers Out</option
+					>
+					<option value="TRANSFER_IN" selected={data.filters.type === 'TRANSFER_IN'}
+						>Transfers In</option
+					>
 				</select>
 			</div>
 
@@ -138,7 +144,10 @@
 											{#if fund.icon}
 												<span>{fund.icon}</span>
 											{:else if fund.color}
-												<div class="w-3 h-3 rounded-full" style="background-color: {fund.color}"></div>
+												<div
+													class="w-3 h-3 rounded-full"
+													style="background-color: {fund.color}"
+												></div>
 											{/if}
 											<span>{fund.name}</span>
 										</span>
@@ -177,8 +186,10 @@
 		{#if data.pagination.totalPages > 1}
 			<div class="flex justify-center space-x-2">
 				{#each Array.from({ length: data.pagination.totalPages }, (_, i) => i + 1) as pageNum}
-					<button 
-						class="btn {pageNum === data.pagination.page ? 'variant-filled-primary' : 'variant-ghost-surface'}"
+					<button
+						class="btn {pageNum === data.pagination.page
+							? 'variant-filled-primary'
+							: 'variant-ghost-surface'}"
 						onclick={() => goto(`/transactions?page=${pageNum}`)}
 					>
 						{pageNum}

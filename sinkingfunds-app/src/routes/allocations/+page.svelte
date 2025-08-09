@@ -3,25 +3,25 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	
+
 	// Preview calculation state - using $state for Svelte 5 reactivity
 	let previewDepositAmount = $state(data.monthlyDeposit);
 	let previewResults = $state<any[]>([]);
-	
+
 	// Calculate allocation preview
 	function calculatePreview() {
 		previewResults = [];
 		let remainingAmount = previewDepositAmount;
-		
+
 		// Sort rules by priority
 		const sortedRules = [...data.allocationRules].sort((a, b) => a.priority - b.priority);
-		
+
 		for (const rule of sortedRules) {
-			const fund = data.funds.find(f => f.id === rule.fundId);
+			const fund = data.funds.find((f) => f.id === rule.fundId);
 			if (!fund) continue;
-			
+
 			let amount = 0;
-			
+
 			if (rule.mode === 'FIXED' && rule.fixedCents) {
 				amount = Math.min(rule.fixedCents, remainingAmount);
 			} else if (rule.mode === 'PERCENT' && rule.percentBp) {
@@ -29,7 +29,7 @@
 				amount = Math.floor((previewDepositAmount * rule.percentBp) / 10000);
 				amount = Math.min(amount, remainingAmount);
 			}
-			
+
 			if (amount > 0) {
 				previewResults.push({
 					fundId: fund.id,
@@ -42,7 +42,7 @@
 				remainingAmount -= amount;
 			}
 		}
-		
+
 		// Add unallocated remainder
 		if (remainingAmount > 0) {
 			previewResults.push({
@@ -55,7 +55,7 @@
 			});
 		}
 	}
-	
+
 	// Calculate preview on load and when deposit amount changes
 	$effect(() => {
 		calculatePreview();
@@ -74,15 +74,17 @@
 			<span>Create Rule</span>
 		</a>
 	</div>
-	
+
 	<!-- Current Rules -->
 	<div class="card p-6">
 		<h2 class="h2 mb-4">Current Allocation Rules</h2>
 		{#if data.allocationRules.length > 0}
 			<div class="space-y-3">
 				{#each data.allocationRules as rule}
-					{@const fund = data.funds.find(f => f.id === rule.fundId)}
-					<div class="flex justify-between items-center p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+					{@const fund = data.funds.find((f) => f.id === rule.fundId)}
+					<div
+						class="flex justify-between items-center p-4 border border-gray-200 dark:border-gray-700 rounded-lg"
+					>
 						<div class="flex items-center space-x-3">
 							{#if fund?.icon}
 								<span class="text-xl">{fund.icon}</span>
@@ -94,7 +96,7 @@
 							<div>
 								<h3 class="font-semibold">{fund?.name || 'Unknown Fund'}</h3>
 								<p class="text-sm text-gray-500 dark:text-gray-400">
-									Priority {rule.priority} • 
+									Priority {rule.priority} •
 									{#if rule.mode === 'FIXED' && rule.fixedCents}
 										Fixed {formatCurrency(rule.fixedCents)}
 									{:else if rule.mode === 'PERCENT' && rule.percentBp}
@@ -126,9 +128,9 @@
 		<h2 class="h2 mb-4">Allocation Preview</h2>
 		<div class="mb-4">
 			<label for="preview-amount" class="label">Preview with deposit amount:</label>
-			<input 
+			<input
 				id="preview-amount"
-				type="number" 
+				type="number"
 				bind:value={previewDepositAmount}
 				min="0"
 				step="100"
@@ -137,7 +139,7 @@
 			/>
 			<p class="text-sm text-gray-500 mt-1">Amount in cents (e.g., 150000 = $1,500.00)</p>
 		</div>
-		
+
 		{#if previewResults.length > 0}
 			<div class="space-y-3">
 				{#each previewResults as result}
@@ -146,7 +148,10 @@
 							{#if result.fundIcon}
 								<span class="text-lg">{result.fundIcon}</span>
 							{:else}
-								<div class="w-5 h-5 rounded-full" style="background-color: {result.fundColor || '#gray'}"></div>
+								<div
+									class="w-5 h-5 rounded-full"
+									style="background-color: {result.fundColor || '#gray'}"
+								></div>
 							{/if}
 							<span class="font-medium">{result.fundName}</span>
 						</div>
@@ -162,7 +167,7 @@
 						</div>
 					</div>
 				{/each}
-				
+
 				<div class="border-t border-gray-200 dark:border-gray-700 pt-3 mt-4">
 					<div class="flex justify-between items-center font-semibold">
 						<span>Total</span>
@@ -184,9 +189,9 @@
 		<form method="POST" action="?/runAllocation" class="space-y-4">
 			<div>
 				<label for="deposit-amount" class="label">Deposit amount (in cents):</label>
-				<input 
+				<input
 					id="deposit-amount"
-					type="number" 
+					type="number"
 					name="depositAmount"
 					value={data.monthlyDeposit}
 					min="0"
@@ -214,7 +219,7 @@
 					Total Allocated: {formatCurrency(data.recentAllocationRun.depositCents)}
 				</p>
 			</div>
-			
+
 			{#if data.recentAllocationLines.length > 0}
 				<div class="space-y-2">
 					{#each data.recentAllocationLines as line}
@@ -223,7 +228,10 @@
 								{#if line.fund?.icon}
 									<span>{line.fund.icon}</span>
 								{:else}
-									<div class="w-4 h-4 rounded-full" style="background-color: {line.fund?.color || '#gray'}"></div>
+									<div
+										class="w-4 h-4 rounded-full"
+										style="background-color: {line.fund?.color || '#gray'}"
+									></div>
 								{/if}
 								<span class="text-sm">{line.fund?.name || 'Unknown Fund'}</span>
 							</div>

@@ -10,15 +10,12 @@ export const load = (async () => {
 		where: {
 			active: true
 		},
-		orderBy: [
-			{ displayOrder: 'asc' },
-			{ name: 'asc' }
-		]
+		orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }]
 	});
 
 	// Calculate current balances for each fund
 	const fundBalances = new Map();
-	
+
 	for (const fund of funds) {
 		const transactions = await prisma.transaction.findMany({
 			where: {
@@ -40,11 +37,11 @@ export const load = (async () => {
 					break;
 			}
 		}
-		
+
 		fundBalances.set(fund.id, balance);
 	}
 
-	const fundsWithBalance = funds.map(fund => ({
+	const fundsWithBalance = funds.map((fund) => ({
 		...fund,
 		currentBalance: fundBalances.get(fund.id) || 0
 	}));
@@ -58,7 +55,7 @@ export const actions = {
 	transfer: async ({ request }) => {
 		const userId = 'demo-user-id'; // TODO: Get from session
 		const formData = await request.formData();
-		
+
 		const fromFundId = formData.get('fromFundId')?.toString();
 		const toFundId = formData.get('toFundId')?.toString();
 		const amountCents = parseInt(formData.get('amountCents')?.toString() || '0');
@@ -80,7 +77,7 @@ export const actions = {
 		try {
 			// Get current period
 			const currentPeriod = await getCurrentPeriod(userId);
-			
+
 			// Generate unique transfer group ID for atomic pairing
 			const transferGroupId = randomUUID();
 			const transferDate = new Date();
@@ -106,8 +103,8 @@ export const actions = {
 			}
 
 			if (sourceBalance < amountCents) {
-				return { 
-					error: `Insufficient funds. Available: $${(sourceBalance / 100).toFixed(2)}, Requested: $${(amountCents / 100).toFixed(2)}` 
+				return {
+					error: `Insufficient funds. Available: $${(sourceBalance / 100).toFixed(2)}, Requested: $${(amountCents / 100).toFixed(2)}`
 				};
 			}
 
@@ -132,7 +129,7 @@ export const actions = {
 				}
 			});
 
-			// Create atomic transfer: TRANSFER_IN to destination  
+			// Create atomic transfer: TRANSFER_IN to destination
 			const transferIn = await prisma.transaction.create({
 				data: {
 					userId,
@@ -147,12 +144,11 @@ export const actions = {
 				}
 			});
 
-			return { 
-				success: true, 
+			return {
+				success: true,
 				message: `Successfully transferred $${(amountCents / 100).toFixed(2)} from ${fromFund?.name} to ${toFund?.name}`,
-				transferGroupId 
+				transferGroupId
 			};
-
 		} catch (error) {
 			console.error('Transfer error:', error);
 			return { error: 'Failed to complete transfer' };

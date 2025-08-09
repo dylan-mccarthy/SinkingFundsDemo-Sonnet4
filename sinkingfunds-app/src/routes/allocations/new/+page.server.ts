@@ -8,10 +8,7 @@ export const load = (async () => {
 		where: {
 			active: true
 		},
-		orderBy: [
-			{ displayOrder: 'asc' },
-			{ name: 'asc' }
-		]
+		orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }]
 	});
 
 	return {
@@ -25,7 +22,7 @@ export const actions: Actions = {
 		const fundId = formData.get('fundId')?.toString();
 		const mode = formData.get('mode')?.toString();
 		const priorityStr = formData.get('priority')?.toString();
-		
+
 		if (!fundId || !mode || !priorityStr) {
 			return { error: 'All fields are required' };
 		}

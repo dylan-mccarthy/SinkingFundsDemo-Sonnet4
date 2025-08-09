@@ -14,12 +14,18 @@
 
 	// Helper to get fund by ID
 	function getFund(fundId: string) {
-		return data.funds.find(f => f.id === fundId);
+		return data.funds.find((f) => f.id === fundId);
 	}
 
 	// Available balance for selected source fund
-	const sourceBalance = $derived(fromFundId ? (getFund(fromFundId)?.currentBalance || 0) : 0);
-	const canTransfer = $derived(fromFundId && toFundId && fromFundId !== toFundId && transferAmount > 0 && transferAmount <= sourceBalance);
+	const sourceBalance = $derived(fromFundId ? getFund(fromFundId)?.currentBalance || 0 : 0);
+	const canTransfer = $derived(
+		fromFundId &&
+			toFundId &&
+			fromFundId !== toFundId &&
+			transferAmount > 0 &&
+			transferAmount <= sourceBalance
+	);
 </script>
 
 <svelte:head>
@@ -33,8 +39,8 @@
 	</div>
 
 	<div class="bg-white rounded-2xl shadow-sm border p-6 max-w-2xl">
-		<form 
-			method="POST" 
+		<form
+			method="POST"
 			action="?/transfer"
 			use:enhance={() => {
 				isLoading = true;
@@ -57,7 +63,7 @@
 				<label for="fromFund" class="block text-sm font-medium text-gray-700 mb-2">
 					From Fund (Source)
 				</label>
-				<select 
+				<select
 					id="fromFund"
 					name="fromFundId"
 					bind:value={fromFundId}
@@ -67,12 +73,12 @@
 					<option value="">Select source fund...</option>
 					{#each data.funds as fund}
 						<option value={fund.id}>
-							{fund.icon ? fund.icon + ' ' : ''}{fund.name} 
+							{fund.icon ? fund.icon + ' ' : ''}{fund.name}
 							({formatCurrency(fund.currentBalance)} available)
 						</option>
 					{/each}
 				</select>
-				
+
 				{#if fromFundId && sourceBalance >= 0}
 					<p class="text-sm text-gray-600 mt-1">
 						Available balance: <span class="font-medium">{formatCurrency(sourceBalance)}</span>
@@ -85,7 +91,7 @@
 				<label for="toFund" class="block text-sm font-medium text-gray-700 mb-2">
 					To Fund (Destination)
 				</label>
-				<select 
+				<select
 					id="toFund"
 					name="toFundId"
 					bind:value={toFundId}
@@ -109,7 +115,7 @@
 				<label for="amount" class="block text-sm font-medium text-gray-700 mb-2">
 					Transfer Amount (in cents)
 				</label>
-				<input 
+				<input
 					id="amount"
 					name="amountCents"
 					type="number"
@@ -132,31 +138,31 @@
 
 				{#if fromFundId && sourceBalance > 0}
 					<div class="flex gap-2 mt-2">
-						<button 
+						<button
 							type="button"
 							class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-2 py-1 rounded transition-colors"
-							onclick={() => transferAmount = Math.floor(sourceBalance * 0.25)}
+							onclick={() => (transferAmount = Math.floor(sourceBalance * 0.25))}
 						>
 							25%
 						</button>
-						<button 
+						<button
 							type="button"
 							class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-2 py-1 rounded transition-colors"
-							onclick={() => transferAmount = Math.floor(sourceBalance * 0.5)}
+							onclick={() => (transferAmount = Math.floor(sourceBalance * 0.5))}
 						>
 							50%
 						</button>
-						<button 
+						<button
 							type="button"
 							class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-2 py-1 rounded transition-colors"
-							onclick={() => transferAmount = Math.floor(sourceBalance * 0.75)}
+							onclick={() => (transferAmount = Math.floor(sourceBalance * 0.75))}
 						>
 							75%
 						</button>
-						<button 
+						<button
 							type="button"
 							class="text-xs bg-blue-100 hover:bg-blue-200 text-blue-700 px-2 py-1 rounded transition-colors"
-							onclick={() => transferAmount = sourceBalance}
+							onclick={() => (transferAmount = sourceBalance)}
 						>
 							All
 						</button>
@@ -169,7 +175,7 @@
 				<label for="note" class="block text-sm font-medium text-gray-700 mb-2">
 					Note (Optional)
 				</label>
-				<input 
+				<input
 					id="note"
 					name="note"
 					type="text"
@@ -193,14 +199,18 @@
 							<span>To: {getFund(toFundId)?.name}</span>
 							<span class="font-medium">+{formatCurrency(transferAmount)}</span>
 						</div>
-						<hr class="border-blue-300 my-2">
+						<hr class="border-blue-300 my-2" />
 						<div class="flex justify-between text-xs">
 							<span>{getFund(fromFundId)?.name} new balance:</span>
-							<span>{formatCurrency((getFund(fromFundId)?.currentBalance || 0) - transferAmount)}</span>
+							<span
+								>{formatCurrency((getFund(fromFundId)?.currentBalance || 0) - transferAmount)}</span
+							>
 						</div>
 						<div class="flex justify-between text-xs">
 							<span>{getFund(toFundId)?.name} new balance:</span>
-							<span>{formatCurrency((getFund(toFundId)?.currentBalance || 0) + transferAmount)}</span>
+							<span
+								>{formatCurrency((getFund(toFundId)?.currentBalance || 0) + transferAmount)}</span
+							>
 						</div>
 					</div>
 				</div>
@@ -213,8 +223,8 @@
 				</div>
 				<div class="flex space-x-3">
 					<a href="/transactions" class="btn btn-ghost">Cancel</a>
-					<button 
-						type="submit" 
+					<button
+						type="submit"
 						disabled={!canTransfer || isLoading}
 						class="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-medium py-2 px-6 rounded-md transition-colors"
 					>

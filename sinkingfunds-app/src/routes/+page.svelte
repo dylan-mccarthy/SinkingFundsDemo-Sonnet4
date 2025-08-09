@@ -12,7 +12,7 @@
 
 <div class="space-y-8">
 	<h1 class="h1 text-center">Dashboard</h1>
-	
+
 	<!-- Summary Cards -->
 	<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 		<div class="card p-6 bg-blue-500 text-white">
@@ -21,14 +21,14 @@
 				<p class="text-3xl font-bold">{formatCurrency(data.totalBalance)}</p>
 			</div>
 		</div>
-		
+
 		<div class="card p-6 bg-green-500 text-white">
 			<div class="text-center">
 				<h2 class="h2">Monthly Deposit</h2>
 				<p class="text-3xl font-bold">{formatCurrency(data.monthlyDeposit)}</p>
 			</div>
 		</div>
-		
+
 		<div class="card p-6 bg-purple-500 text-white">
 			<div class="text-center">
 				<h2 class="h2">Active Funds</h2>

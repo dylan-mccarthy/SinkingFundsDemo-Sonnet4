@@ -8,24 +8,21 @@ export const load = (async ({ url, params }) => {
 
 	// Get current period info
 	const currentPeriod = await getCurrentPeriod(userId);
-	
+
 	// Get period summary
 	const summary = await getPeriodSummary(userId, currentPeriod.year, currentPeriod.month);
 
 	// Get recent periods for history
 	const recentPeriods = await prisma.period.findMany({
 		where: { userId },
-		orderBy: [
-			{ year: 'desc' },
-			{ month: 'desc' }
-		],
+		orderBy: [{ year: 'desc' }, { month: 'desc' }],
 		take: 6
 	});
 
 	return {
 		currentPeriod,
 		summary,
-		recentPeriods: recentPeriods.map(p => ({
+		recentPeriods: recentPeriods.map((p) => ({
 			id: p.id,
 			year: p.year,
 			month: p.month,

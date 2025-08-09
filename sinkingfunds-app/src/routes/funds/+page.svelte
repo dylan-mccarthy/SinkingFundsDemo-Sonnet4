@@ -21,14 +21,24 @@
 	{#if data.funds.length > 0}
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 			{#each data.funds as fund}
-				<a href="/funds/{fund.id}" class="block">
-					<div class="card p-6 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer hover:shadow-md">
-						<div class="flex justify-between items-start mb-4">
+				<div class="card p-6 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+					<!-- Clickable fund area -->
+					<div
+						class="cursor-pointer block mb-4"
+						role="button"
+						tabindex="0"
+						onclick={() => (window.location.href = `/funds/${fund.id}`)}
+						onkeydown={(e) => e.key === 'Enter' && (window.location.href = `/funds/${fund.id}`)}
+					>
+						<div class="flex justify-between items-start">
 							<div class="flex items-center space-x-3">
 								{#if fund.icon}
 									<span class="text-2xl">{fund.icon}</span>
 								{:else}
-									<div class="w-8 h-8 rounded-full" style="background-color: {fund.color || '#3b82f6'}"></div>
+									<div
+										class="w-8 h-8 rounded-full"
+										style="background-color: {fund.color || '#3b82f6'}"
+									></div>
 								{/if}
 								<div>
 									<h2 class="h3">{fund.name}</h2>
@@ -39,6 +49,7 @@
 							</div>
 							<div class="btn-icon">👁️</div>
 						</div>
+					</div>
 
 					<div class="space-y-3">
 						<!-- Balance (placeholder - will calculate in future) -->
@@ -67,16 +78,14 @@
 						{/if}
 					</div>
 
+					<!-- Action buttons (separate from clickable area) -->
 					<div class="flex space-x-2 mt-4">
 						<a href="/transactions/new?fund={fund.id}" class="btn btn-primary flex-1">
 							Add Expense
 						</a>
-						<a href="/funds/{fund.id}/edit" class="btn btn-ghost">
-							Edit
-						</a>
+						<a href="/funds/{fund.id}/edit" class="btn btn-ghost"> Edit </a>
 					</div>
 				</div>
-			</a>
 			{/each}
 		</div>
 	{:else}

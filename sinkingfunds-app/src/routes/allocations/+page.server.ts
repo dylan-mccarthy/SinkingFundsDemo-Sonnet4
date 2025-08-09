@@ -10,10 +10,7 @@ export const load = (async () => {
 		where: {
 			active: true
 		},
-		orderBy: [
-			{ displayOrder: 'asc' },
-			{ name: 'asc' }
-		]
+		orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }]
 	});
 
 	// Get existing allocation rules
@@ -43,9 +40,9 @@ export const load = (async () => {
 	}
 
 	// Get fund details for the allocation lines
-	const fundIds = recentAllocationLines.map(line => line.fundId);
+	const fundIds = recentAllocationLines.map((line) => line.fundId);
 	const fundMap = new Map();
-	
+
 	if (fundIds.length > 0) {
 		const linesFunds = await prisma.fund.findMany({
 			where: {
@@ -60,14 +57,14 @@ export const load = (async () => {
 				icon: true
 			}
 		});
-		
-		linesFunds.forEach(fund => {
+
+		linesFunds.forEach((fund) => {
 			fundMap.set(fund.id, fund);
 		});
 	}
 
 	// Format allocation lines for display
-	const formattedAllocationLines = recentAllocationLines.map(line => ({
+	const formattedAllocationLines = recentAllocationLines.map((line) => ({
 		...line,
 		fund: fundMap.get(line.fundId)
 	}));
@@ -85,11 +82,11 @@ export const actions: Actions = {
 	runAllocation: async ({ request }) => {
 		const formData = await request.formData();
 		const depositAmountStr = formData.get('depositAmount')?.toString();
-		
+
 		if (!depositAmountStr) {
 			return { error: 'Deposit amount is required' };
 		}
-		
+
 		const depositAmount = parseInt(depositAmountStr, 10);
 		if (isNaN(depositAmount) || depositAmount <= 0) {
 			return { error: 'Invalid deposit amount' };
@@ -112,7 +109,7 @@ export const actions: Actions = {
 
 			for (const rule of allocationRules) {
 				let amount = 0;
-				
+
 				if (rule.mode === 'FIXED' && rule.fixedCents) {
 					amount = Math.min(rule.fixedCents, remainingAmount);
 				} else if (rule.mode === 'PERCENT' && rule.percentBp) {
@@ -120,7 +117,7 @@ export const actions: Actions = {
 					amount = Math.floor((depositAmount * rule.percentBp) / 10000);
 					amount = Math.min(amount, remainingAmount);
 				}
-				
+
 				if (amount > 0) {
 					allocations.push({
 						fundId: rule.fundId,
@@ -175,7 +172,10 @@ export const actions: Actions = {
 				});
 			}
 
-			return { success: true, message: `Allocated ${depositAmount} cents across ${allocations.length} funds` };
+			return {
+				success: true,
+				message: `Allocated ${depositAmount} cents across ${allocations.length} funds`
+			};
 		} catch (error) {
 			console.error('Allocation error:', error);
 			return { error: 'Failed to run allocation' };

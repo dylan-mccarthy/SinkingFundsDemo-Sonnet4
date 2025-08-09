@@ -66,7 +66,11 @@ export async function getCurrentPeriod(userId: string): Promise<PeriodInfo> {
 /**
  * Get period by year and month
  */
-export async function getPeriod(userId: string, year: number, month: number): Promise<PeriodInfo | null> {
+export async function getPeriod(
+	userId: string,
+	year: number,
+	month: number
+): Promise<PeriodInfo | null> {
 	const period = await prisma.period.findUnique({
 		where: {
 			userId_year_month: {
@@ -92,7 +96,10 @@ export async function getPeriod(userId: string, year: number, month: number): Pr
 /**
  * Calculate fund balances for a specific period
  */
-export async function calculateFundBalances(userId: string, periodId?: string): Promise<Record<string, number>> {
+export async function calculateFundBalances(
+	userId: string,
+	periodId?: string
+): Promise<Record<string, number>> {
 	const whereClause: any = { userId };
 	if (periodId) {
 		whereClause.OR = [
@@ -103,10 +110,7 @@ export async function calculateFundBalances(userId: string, periodId?: string): 
 
 	// Get all transactions for the user/period
 	const transactions = await prisma.transaction.findMany({
-		where: whereClause,
-		include: {
-			// We need to know which fund each transaction belongs to
-		}
+		where: whereClause
 	});
 
 	const balances: Record<string, number> = {};
@@ -139,11 +143,15 @@ export async function calculateFundBalances(userId: string, periodId?: string): 
 /**
  * Calculate rollover amounts from previous period
  */
-export async function calculateRollover(userId: string, currentYear: number, currentMonth: number): Promise<RolloverResult> {
+export async function calculateRollover(
+	userId: string,
+	currentYear: number,
+	currentMonth: number
+): Promise<RolloverResult> {
 	// Get previous period
 	let prevYear = currentYear;
 	let prevMonth = currentMonth - 1;
-	
+
 	if (prevMonth === 0) {
 		prevMonth = 12;
 		prevYear--;
@@ -153,9 +161,7 @@ export async function calculateRollover(userId: string, currentYear: number, cur
 	const currentPeriod = await getCurrentPeriod(userId);
 
 	// Calculate balances from previous period
-	const fundBalances = prevPeriod 
-		? await calculateFundBalances(userId, prevPeriod.id)
-		: {};
+	const fundBalances = prevPeriod ? await calculateFundBalances(userId, prevPeriod.id) : {};
 
 	const totalRollover = Object.values(fundBalances).reduce((sum, balance) => sum + balance, 0);
 
@@ -169,13 +175,16 @@ export async function calculateRollover(userId: string, currentYear: number, cur
 /**
  * Execute start-of-month job: rollover + allocations
  */
-export async function executeStartOfMonth(userId: string, depositCents: number): Promise<{
+export async function executeStartOfMonth(
+	userId: string,
+	depositCents: number
+): Promise<{
 	periodId: string;
 	rolloverResult: RolloverResult;
 	allocationRunId?: string;
 }> {
 	const currentPeriod = await getCurrentPeriod(userId);
-	
+
 	// 1. Calculate rollover from previous month
 	const rolloverResult = await calculateRollover(userId, currentPeriod.year, currentPeriod.month);
 
@@ -192,7 +201,7 @@ export async function executeStartOfMonth(userId: string, depositCents: number):
 
 	// 3. Execute allocations if we have rules and deposit
 	let allocationRunId: string | undefined;
-	
+
 	if (allocationRules.length > 0 && depositCents > 0) {
 		// Create allocation run
 		const allocationRun = await prisma.allocationRun.create({
@@ -260,7 +269,11 @@ export async function executeStartOfMonth(userId: string, depositCents: number):
 /**
  * Close a period (prevent further modifications)
  */
-export async function closePeriod(userId: string, year: number, month: number): Promise<PeriodInfo> {
+export async function closePeriod(
+	userId: string,
+	year: number,
+	month: number
+): Promise<PeriodInfo> {
 	const period = await prisma.period.update({
 		where: {
 			userId_year_month: {
@@ -288,7 +301,11 @@ export async function closePeriod(userId: string, year: number, month: number): 
 /**
  * Reopen a closed period
  */
-export async function reopenPeriod(userId: string, year: number, month: number): Promise<PeriodInfo> {
+export async function reopenPeriod(
+	userId: string,
+	year: number,
+	month: number
+): Promise<PeriodInfo> {
 	const period = await prisma.period.update({
 		where: {
 			userId_year_month: {

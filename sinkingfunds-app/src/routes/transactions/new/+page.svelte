@@ -54,8 +54,8 @@
 	</div>
 
 	<div class="card p-8">
-		<form 
-			method="POST" 
+		<form
+			method="POST"
 			use:enhance={() => {
 				isSubmitting = true;
 				return async ({ update }) => {
@@ -71,18 +71,22 @@
 					<span>Transaction Type *</span>
 				</label>
 				<div class="flex space-x-2">
-					<button 
+					<button
 						type="button"
-						class="btn flex-1 {transactionType === 'EXPENSE' ? 'variant-filled-error' : 'variant-ghost-surface'}"
-						onclick={() => transactionType = 'EXPENSE'}
+						class="btn flex-1 {transactionType === 'EXPENSE'
+							? 'variant-filled-error'
+							: 'variant-ghost-surface'}"
+						onclick={() => (transactionType = 'EXPENSE')}
 					>
 						<span>💸</span>
 						<span>Expense</span>
 					</button>
-					<button 
+					<button
 						type="button"
-						class="btn flex-1 {transactionType === 'INCOME' ? 'variant-filled-success' : 'variant-ghost-surface'}"
-						onclick={() => transactionType = 'INCOME'}
+						class="btn flex-1 {transactionType === 'INCOME'
+							? 'variant-filled-success'
+							: 'variant-ghost-surface'}"
+						onclick={() => (transactionType = 'INCOME')}
 					>
 						<span>💰</span>
 						<span>Income</span>
@@ -98,10 +102,10 @@
 				</label>
 				<div class="input-group input-group-divider grid-cols-[auto_1fr]">
 					<div class="input-group-shim">$</div>
-					<input 
+					<input
 						id="amount"
-						type="number" 
-						step="0.01" 
+						type="number"
+						step="0.01"
 						placeholder="0.00"
 						bind:value={amount}
 						oninput={handleAmountInput}
@@ -131,13 +135,13 @@
 				<label for="date" class="label">
 					<span>Date *</span>
 				</label>
-				<input 
+				<input
 					id="date"
-					name="date" 
-					type="date" 
-					class="input" 
+					name="date"
+					type="date"
+					class="input"
 					bind:value={transactionDate}
-					required 
+					required
 				/>
 			</div>
 
@@ -146,11 +150,11 @@
 				<label for="payee" class="label">
 					<span>Payee/Description</span>
 				</label>
-				<input 
+				<input
 					id="payee"
-					name="payee" 
-					type="text" 
-					class="input" 
+					name="payee"
+					type="text"
+					class="input"
 					placeholder="e.g., Grocery Store, Salary, Gas Station"
 					bind:value={payee}
 				/>
@@ -161,10 +165,10 @@
 				<label for="note" class="label">
 					<span>Note</span>
 				</label>
-				<textarea 
+				<textarea
 					id="note"
-					name="note" 
-					class="textarea" 
+					name="note"
+					class="textarea"
 					rows="3"
 					placeholder="Optional note about this transaction"
 					bind:value={note}
@@ -176,11 +180,11 @@
 				<label for="tags" class="label">
 					<span>Tags</span>
 				</label>
-				<input 
+				<input
 					id="tags"
-					name="tags" 
-					type="text" 
-					class="input" 
+					name="tags"
+					type="text"
+					class="input"
 					placeholder="e.g., groceries, utilities, work (comma-separated)"
 					bind:value={tags}
 				/>
@@ -196,12 +200,16 @@
 						<div>
 							<p class="font-bold">{payee || 'Transaction'}</p>
 							<p class="text-sm text-surface-500">
-								{data.funds.find(f => f.id === selectedFundId)?.name || 'No fund selected'}
+								{data.funds.find((f) => f.id === selectedFundId)?.name || 'No fund selected'}
 							</p>
 						</div>
 					</div>
 					<div class="text-right">
-						<p class="font-bold {transactionType === 'EXPENSE' ? 'text-error-500' : 'text-success-500'}">
+						<p
+							class="font-bold {transactionType === 'EXPENSE'
+								? 'text-error-500'
+								: 'text-success-500'}"
+						>
 							{transactionType === 'EXPENSE' ? '-' : '+'}${amount || '0.00'}
 						</p>
 						<p class="text-sm text-surface-500">{transactionDate}</p>
@@ -212,8 +220,8 @@
 			<!-- Submit Button -->
 			<div class="flex justify-end space-x-4">
 				<a href="/transactions" class="btn variant-ghost-surface">Cancel</a>
-				<button 
-					type="submit" 
+				<button
+					type="submit"
 					class="btn {getTypeColor(transactionType)}"
 					disabled={isSubmitting || !amount || !selectedFundId}
 				>

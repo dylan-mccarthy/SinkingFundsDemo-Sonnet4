@@ -7,23 +7,35 @@
 	// Helper functions
 	function getTransactionIcon(type: string): string {
 		switch (type) {
-			case 'ALLOCATION': return '📥';
-			case 'INCOME': return '💰';
-			case 'EXPENSE': return '💸';
-			case 'TRANSFER_IN': return '⬅️';
-			case 'TRANSFER_OUT': return '➡️';
-			default: return '📄';
+			case 'ALLOCATION':
+				return '📥';
+			case 'INCOME':
+				return '💰';
+			case 'EXPENSE':
+				return '💸';
+			case 'TRANSFER_IN':
+				return '⬅️';
+			case 'TRANSFER_OUT':
+				return '➡️';
+			default:
+				return '📄';
 		}
 	}
 
 	function getTransactionColor(type: string): string {
 		switch (type) {
-			case 'ALLOCATION': return 'text-blue-600 bg-blue-100';
-			case 'INCOME': return 'text-green-600 bg-green-100';
-			case 'EXPENSE': return 'text-red-600 bg-red-100';
-			case 'TRANSFER_IN': return 'text-purple-600 bg-purple-100';
-			case 'TRANSFER_OUT': return 'text-orange-600 bg-orange-100';
-			default: return 'text-gray-600 bg-gray-100';
+			case 'ALLOCATION':
+				return 'text-blue-600 bg-blue-100';
+			case 'INCOME':
+				return 'text-green-600 bg-green-100';
+			case 'EXPENSE':
+				return 'text-red-600 bg-red-100';
+			case 'TRANSFER_IN':
+				return 'text-purple-600 bg-purple-100';
+			case 'TRANSFER_OUT':
+				return 'text-orange-600 bg-orange-100';
+			default:
+				return 'text-gray-600 bg-gray-100';
 		}
 	}
 
@@ -81,9 +93,7 @@
 			</div>
 			<div class="text-sm text-gray-500">Current Balance</div>
 			{#if data.fund.minReserveCents && data.stats.currentBalance < data.fund.minReserveCents}
-				<div class="text-xs text-orange-600 mt-1">
-					⚠️ Below minimum reserve
-				</div>
+				<div class="text-xs text-orange-600 mt-1">⚠️ Below minimum reserve</div>
 			{/if}
 		</div>
 
@@ -95,7 +105,7 @@
 				</div>
 				<div class="text-sm text-gray-500 mb-2">Target Progress</div>
 				<div class="w-full bg-gray-200 rounded-full h-2">
-					<div 
+					<div
 						class="h-2 rounded-full {getProgressColor(data.stats.progressToTarget)}"
 						style="width: {Math.min(data.stats.progressToTarget, 100)}%"
 					></div>
@@ -127,38 +137,46 @@
 	{#if data.monthlySpending.length > 0}
 		<div class="bg-white rounded-2xl shadow-sm border p-6">
 			<h2 class="text-lg font-semibold mb-4">Monthly Spending (Last 6 Months)</h2>
-			<div class="space-y-3">
-				{@const maxSpending = Math.max(...data.monthlySpending.map(m => m.amount))}
-				{#each data.monthlySpending as month}
-					<div class="flex items-center justify-between">
-						<div class="text-sm font-medium">{formatMonth(month.month)}</div>
-						<div class="flex items-center space-x-3">
-							<div class="text-sm font-bold">{formatCurrency(month.amount)}</div>
-							<div class="w-32 bg-gray-200 rounded-full h-2">
-								<div 
-									class="bg-red-500 h-2 rounded-full"
-									style="width: {maxSpending > 0 ? (month.amount / maxSpending) * 100 : 0}%"
-								></div>
+			{#snippet spendingChart()}
+				{@const maxSpending = Math.max(...data.monthlySpending.map((m) => m.amount))}
+				<div class="space-y-3">
+					{#each data.monthlySpending as month}
+						<div class="flex items-center justify-between">
+							<div class="text-sm font-medium">{formatMonth(month.month)}</div>
+							<div class="flex items-center space-x-3">
+								<div class="text-sm font-bold">{formatCurrency(month.amount)}</div>
+								<div class="w-32 bg-gray-200 rounded-full h-2">
+									<div
+										class="bg-red-500 h-2 rounded-full"
+										style="width: {maxSpending > 0 ? (month.amount / maxSpending) * 100 : 0}%"
+									></div>
+								</div>
 							</div>
 						</div>
-					</div>
-				{/each}
-			</div>
+					{/each}
+				</div>
+			{/snippet}
+			{@render spendingChart()}
 		</div>
 	{/if}
 
 	<!-- Balance History -->
 	<div class="bg-white rounded-2xl shadow-sm border p-6">
 		<h2 class="text-lg font-semibold mb-4">Balance History</h2>
-		
+
 		{#if data.balanceHistory.length > 0}
 			<div class="space-y-2 max-h-96 overflow-y-auto">
 				{#each data.balanceHistory as historyItem}
 					<div class="flex items-center justify-between py-2 border-b border-gray-100">
 						<div class="flex items-center space-x-3">
 							{#if historyItem.transaction}
-								<span class="text-xs px-2 py-1 rounded-full font-medium {getTransactionColor(historyItem.transaction.type)}">
-									{getTransactionIcon(historyItem.transaction.type)} {historyItem.transaction.type.replace('_', ' ')}
+								<span
+									class="text-xs px-2 py-1 rounded-full font-medium {getTransactionColor(
+										historyItem.transaction.type
+									)}"
+								>
+									{getTransactionIcon(historyItem.transaction.type)}
+									{historyItem.transaction.type.replace('_', ' ')}
 								</span>
 								<div>
 									<div class="text-sm font-medium">
@@ -193,11 +211,13 @@
 	<!-- Recent Transactions -->
 	<div class="bg-white rounded-2xl shadow-sm border p-6">
 		<h2 class="text-lg font-semibold mb-4">Recent Transactions</h2>
-		
+
 		{#if data.transactions.length > 0}
 			<div class="space-y-2">
 				{#each data.transactions.slice(0, 10) as transaction}
-					<div class="flex items-center justify-between p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+					<div
+						class="flex items-center justify-between p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
+					>
 						<div class="flex items-center space-x-3">
 							<span class="text-lg">{getTransactionIcon(transaction.type)}</span>
 							<div>
@@ -211,12 +231,14 @@
 							</div>
 						</div>
 						<div class="text-right">
-							<div class="font-bold {
-								['ALLOCATION', 'INCOME', 'TRANSFER_IN'].includes(transaction.type) 
-									? 'text-green-600' 
-									: 'text-red-600'
-							}">
-								{['ALLOCATION', 'INCOME', 'TRANSFER_IN'].includes(transaction.type) ? '+' : '-'}{formatCurrency(transaction.amountCents)}
+							<div
+								class="font-bold {['ALLOCATION', 'INCOME', 'TRANSFER_IN'].includes(transaction.type)
+									? 'text-green-600'
+									: 'text-red-600'}"
+							>
+								{['ALLOCATION', 'INCOME', 'TRANSFER_IN'].includes(transaction.type)
+									? '+'
+									: '-'}{formatCurrency(transaction.amountCents)}
 							</div>
 						</div>
 					</div>
@@ -224,7 +246,10 @@
 
 				{#if data.transactions.length > 10}
 					<div class="text-center pt-4">
-						<a href="/transactions?fund={data.fund.id}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+						<a
+							href="/transactions?fund={data.fund.id}"
+							class="text-blue-600 hover:text-blue-800 text-sm font-medium"
+						>
 							View all {data.transactions.length} transactions →
 						</a>
 					</div>

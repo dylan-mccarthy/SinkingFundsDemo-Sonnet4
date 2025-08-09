@@ -7,13 +7,39 @@
 
 	// Common fund colors and icons
 	const fundColors = [
-		'#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', 
-		'#3b82f6', '#8b5cf6', '#ec4899', '#64748b', '#374151'
+		'#ef4444',
+		'#f97316',
+		'#eab308',
+		'#22c55e',
+		'#06b6d4',
+		'#3b82f6',
+		'#8b5cf6',
+		'#ec4899',
+		'#64748b',
+		'#374151'
 	];
 
 	const fundIcons = [
-		'🏠', '🚗', '✈️', '🏥', '🎓', '💼', '🍔', '👕', '🎮', '💡',
-		'🔧', '🎭', '📱', '💰', '⚡', '🌟', '🎯', '📚', '🎪', '🎁'
+		'🏠',
+		'🚗',
+		'✈️',
+		'🏥',
+		'🎓',
+		'💼',
+		'🍔',
+		'👕',
+		'🎮',
+		'💡',
+		'🔧',
+		'🎭',
+		'📱',
+		'💰',
+		'⚡',
+		'🌟',
+		'🎯',
+		'📚',
+		'🎪',
+		'🎁'
 	];
 
 	let selectedColor = fundColors[0];
@@ -50,9 +76,9 @@
 	</div>
 
 	<div class="card p-8">
-		<form 
+		<form
 			bind:this={form}
-			method="POST" 
+			method="POST"
 			use:enhance={() => {
 				isSubmitting = true;
 				return async ({ update }) => {
@@ -67,13 +93,13 @@
 				<label for="name" class="label">
 					<span>Fund Name *</span>
 				</label>
-				<input 
+				<input
 					id="name"
-					name="name" 
-					type="text" 
-					class="input" 
-					placeholder="e.g., Emergency Fund, Car Repairs, Vacation" 
-					required 
+					name="name"
+					type="text"
+					class="input"
+					placeholder="e.g., Emergency Fund, Car Repairs, Vacation"
+					required
 				/>
 			</div>
 
@@ -82,10 +108,10 @@
 				<label for="description" class="label">
 					<span>Description</span>
 				</label>
-				<textarea 
+				<textarea
 					id="description"
-					name="description" 
-					class="textarea" 
+					name="description"
+					class="textarea"
 					rows="3"
 					placeholder="Optional description of this fund's purpose"
 				></textarea>
@@ -98,9 +124,11 @@
 				</label>
 				<div class="flex flex-wrap gap-2">
 					{#each fundColors as color}
-						<button 
+						<button
 							type="button"
-							class="w-8 h-8 rounded-full border-2 {selectedColor === color ? 'border-surface-900 ring-2 ring-primary-500' : 'border-surface-300'}"
+							class="w-8 h-8 rounded-full border-2 {selectedColor === color
+								? 'border-surface-900 ring-2 ring-primary-500'
+								: 'border-surface-300'}"
 							style="background-color: {color}"
 							onclick={() => handleColorSelect(color)}
 							aria-label="Select color {color}"
@@ -117,9 +145,11 @@
 				</label>
 				<div class="grid grid-cols-10 gap-2">
 					{#each fundIcons as icon}
-						<button 
+						<button
 							type="button"
-							class="btn-icon text-2xl {selectedIcon === icon ? 'variant-filled-primary' : 'variant-ghost-surface'}"
+							class="btn-icon text-2xl {selectedIcon === icon
+								? 'variant-filled-primary'
+								: 'variant-ghost-surface'}"
 							onclick={() => handleIconSelect(icon)}
 							aria-label="Select icon {icon}"
 						>
@@ -137,16 +167,20 @@
 				</label>
 				<div class="input-group input-group-divider grid-cols-[auto_1fr]">
 					<div class="input-group-shim">$</div>
-					<input 
+					<input
 						id="target"
-						type="number" 
-						step="0.01" 
+						type="number"
+						step="0.01"
 						placeholder="0.00"
 						bind:value={targetAmount}
 						oninput={handleTargetInput}
 					/>
 				</div>
-				<input type="hidden" name="targetCents" value={targetAmount ? parseCurrency(targetAmount) : ''} />
+				<input
+					type="hidden"
+					name="targetCents"
+					value={targetAmount ? parseCurrency(targetAmount) : ''}
+				/>
 				<p class="text-xs text-surface-500 mt-1">Set a savings goal for this fund</p>
 			</div>
 
@@ -157,16 +191,22 @@
 				</label>
 				<div class="input-group input-group-divider grid-cols-[auto_1fr]">
 					<div class="input-group-shim">$</div>
-					<input 
+					<input
 						id="minReserve"
-						type="number" 
-						step="0.01" 
+						type="number"
+						step="0.01"
 						placeholder="0.00"
 						bind:value={minReserveAmount}
 					/>
 				</div>
-				<input type="hidden" name="minReserveCents" value={minReserveAmount ? parseCurrency(minReserveAmount) : ''} />
-				<p class="text-xs text-surface-500 mt-1">Keep this minimum amount in the fund at all times</p>
+				<input
+					type="hidden"
+					name="minReserveCents"
+					value={minReserveAmount ? parseCurrency(minReserveAmount) : ''}
+				/>
+				<p class="text-xs text-surface-500 mt-1">
+					Keep this minimum amount in the fund at all times
+				</p>
 			</div>
 
 			<!-- Preview -->
@@ -190,11 +230,7 @@
 			<!-- Submit Button -->
 			<div class="flex justify-end space-x-4">
 				<a href="/funds" class="btn variant-ghost-surface">Cancel</a>
-				<button 
-					type="submit" 
-					class="btn variant-filled-primary"
-					disabled={isSubmitting}
-				>
+				<button type="submit" class="btn variant-filled-primary" disabled={isSubmitting}>
 					{#if isSubmitting}
 						<span>Creating...</span>
 					{:else}

@@ -1,7 +1,7 @@
 <script>
 	// Placeholder for settings page
 	import { formatCurrency } from '$lib/types';
-	
+
 	// Mock settings data
 	let currency = 'AUD';
 	let timezone = 'Australia/Melbourne';
@@ -34,7 +34,7 @@
 						<option value="JPY">Japanese Yen (JPY)</option>
 					</select>
 				</div>
-				
+
 				<div>
 					<label for="timezone" class="label">
 						<span>Timezone</span>
@@ -61,10 +61,10 @@
 					</label>
 					<div class="input-group input-group-divider grid-cols-[auto_1fr]">
 						<div class="input-group-shim">$</div>
-						<input 
+						<input
 							id="deposit-amount"
-							type="number" 
-							step="0.01" 
+							type="number"
+							step="0.01"
 							class="input"
 							value={(monthlyDepositAmount / 100).toFixed(2)}
 						/>
@@ -81,11 +81,7 @@
 			<h2 class="h2 mb-4">Spending Controls</h2>
 			<div class="space-y-4">
 				<label class="flex items-center space-x-3">
-					<input 
-						type="checkbox" 
-						class="checkbox" 
-						bind:checked={overspendPrevention}
-					/>
+					<input type="checkbox" class="checkbox" bind:checked={overspendPrevention} />
 					<div class="space-y-2">
 						<p>Prevent overspending</p>
 						<p class="text-sm text-surface-500">
@@ -121,9 +117,7 @@
 
 		<!-- Save Button -->
 		<div class="flex justify-end">
-			<button class="btn variant-filled-primary">
-				Save Settings
-			</button>
+			<button class="btn variant-filled-primary"> Save Settings </button>
 		</div>
 	</div>
 </div>

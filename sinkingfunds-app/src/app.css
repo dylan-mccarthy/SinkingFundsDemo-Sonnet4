@@ -1,8 +1,9 @@
 @import 'tailwindcss';
 @import '@fontsource/fira-mono';
 
-html, body { 
-	@apply h-full overflow-hidden bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100; 
+html,
+body {
+	@apply h-full overflow-hidden bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100;
 }
 
 /* Custom utilities for the sinking funds app */

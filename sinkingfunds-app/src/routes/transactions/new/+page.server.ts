@@ -37,7 +37,12 @@ export const actions = {
 		}
 
 		try {
-			const parsedTags = tags ? tags.split(',').map(t => t.trim()).filter(Boolean) : [];
+			const parsedTags = tags
+				? tags
+						.split(',')
+						.map((t) => t.trim())
+						.filter(Boolean)
+				: [];
 
 			await prisma.transaction.create({
 				data: {

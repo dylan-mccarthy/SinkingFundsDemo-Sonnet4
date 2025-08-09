@@ -10,7 +10,7 @@ export const load = (async ({ url }) => {
 
 	const where = {
 		...(fundId && { fundId }),
-		...(type && { type })
+		...(type && { type: type as any })
 	};
 
 	const [transactions, funds, totalCount] = await Promise.all([

@@ -2,7 +2,7 @@
 	import '../app.css';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
-	
+
 	let { children } = $props();
 
 	// Navigation items
@@ -21,7 +21,7 @@
 		if (!$page?.url?.pathname) {
 			return false;
 		}
-		
+
 		if (href === '/') {
 			return $page.url.pathname === '/';
 		}
@@ -31,7 +31,9 @@
 
 <div class="h-full flex flex-col">
 	<!-- Header -->
-	<header class="bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+	<header
+		class="bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4"
+	>
 		<div class="flex items-center justify-between">
 			<div class="flex items-center space-x-4">
 				<button class="btn-icon bg-blue-600 text-white hover:bg-blue-700" onclick={() => goto('/')}>
@@ -41,7 +43,7 @@
 			</div>
 			<nav class="hidden md:flex items-center space-x-4">
 				{#each navItems as item}
-					<button 
+					<button
 						class="btn {isActiveRoute(item.href) ? 'btn-primary' : 'btn-ghost'}"
 						onclick={() => goto(item.href)}
 					>
@@ -58,7 +60,7 @@
 		<nav class="px-4 py-2">
 			<div class="flex flex-wrap gap-2">
 				{#each navItems as item}
-					<a 
+					<a
 						href={item.href}
 						class="btn text-sm {isActiveRoute(item.href) ? 'btn-primary' : 'btn-ghost'}"
 					>
