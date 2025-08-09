@@ -21,23 +21,24 @@
 	{#if data.funds.length > 0}
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 			{#each data.funds as fund}
-				<div class="card p-6 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-					<div class="flex justify-between items-start mb-4">
-						<div class="flex items-center space-x-3">
-							{#if fund.icon}
-								<span class="text-2xl">{fund.icon}</span>
-							{:else}
-								<div class="w-8 h-8 rounded-full" style="background-color: {fund.color || '#3b82f6'}"></div>
-							{/if}
-							<div>
-								<h2 class="h3">{fund.name}</h2>
-								{#if fund.description}
-									<p class="text-sm text-gray-500 dark:text-gray-400">{fund.description}</p>
+				<a href="/funds/{fund.id}" class="block">
+					<div class="card p-6 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer hover:shadow-md">
+						<div class="flex justify-between items-start mb-4">
+							<div class="flex items-center space-x-3">
+								{#if fund.icon}
+									<span class="text-2xl">{fund.icon}</span>
+								{:else}
+									<div class="w-8 h-8 rounded-full" style="background-color: {fund.color || '#3b82f6'}"></div>
 								{/if}
+								<div>
+									<h2 class="h3">{fund.name}</h2>
+									{#if fund.description}
+										<p class="text-sm text-gray-500 dark:text-gray-400">{fund.description}</p>
+									{/if}
+								</div>
 							</div>
+							<div class="btn-icon">👁️</div>
 						</div>
-						<a href="/funds/{fund.id}" class="btn-icon">⚙️</a>
-					</div>
 
 					<div class="space-y-3">
 						<!-- Balance (placeholder - will calculate in future) -->
@@ -75,6 +76,7 @@
 						</a>
 					</div>
 				</div>
+			</a>
 			{/each}
 		</div>
 	{:else}

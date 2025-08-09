@@ -50,12 +50,17 @@ export const load = (async () => {
 		});
 		
 		const balance = transactions.reduce((sum, transaction) => {
-			if (transaction.type === 'INCOME' || transaction.type === 'ALLOCATION') {
-				return sum + transaction.amountCents;
-			} else if (transaction.type === 'EXPENSE') {
-				return sum - transaction.amountCents;
+			switch (transaction.type) {
+				case 'INCOME':
+				case 'ALLOCATION':
+				case 'TRANSFER_IN':
+					return sum + transaction.amountCents;
+				case 'EXPENSE':
+				case 'TRANSFER_OUT':
+					return sum - transaction.amountCents;
+				default:
+					return sum;
 			}
-			return sum;
 		}, 0);
 		
 		totalBalance += balance;
