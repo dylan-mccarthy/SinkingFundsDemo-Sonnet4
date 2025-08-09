@@ -1,4 +1,4 @@
-import { prisma } from '$lib/server/prisma';
+import { prisma } from '$lib/db';
 import type { PageServerLoad } from './$types';
 
 export const load = (async ({ url }) => {

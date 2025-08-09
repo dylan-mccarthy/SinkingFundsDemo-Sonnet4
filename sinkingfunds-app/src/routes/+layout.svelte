@@ -11,6 +11,7 @@
 		{ href: '/funds', label: 'Funds', icon: '💰' },
 		{ href: '/transactions', label: 'Transactions', icon: '📋' },
 		{ href: '/allocations', label: 'Allocations', icon: '📈' },
+		{ href: '/periods', label: 'Periods', icon: '🗓️' },
 		{ href: '/reports', label: 'Reports', icon: '📈' },
 		{ href: '/settings', label: 'Settings', icon: '⚙️' }
 	];

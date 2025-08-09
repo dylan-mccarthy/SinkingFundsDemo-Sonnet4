@@ -1,4 +1,5 @@
-import { prisma } from '$lib/server/prisma';
+import { prisma } from '$lib/db';
+import { getCurrentPeriod } from '$lib/periods';
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 import { createHash } from 'crypto';
@@ -129,6 +130,10 @@ export const actions: Actions = {
 				}
 			}
 
+			// Get or create current period
+			const userId = 'demo-user-id'; // TODO: Get from session
+			const currentPeriod = await getCurrentPeriod(userId);
+
 			// Create allocation run record
 			const hash = createHash('sha256')
 				.update(`${depositAmount}-${Date.now()}-${JSON.stringify(allocations)}`)
@@ -137,8 +142,8 @@ export const actions: Actions = {
 
 			const allocationRun = await prisma.allocationRun.create({
 				data: {
-					userId: 'demo-user-id', // TODO: Get from session
-					periodId: 'current-period', // TODO: Get current period
+					userId,
+					periodId: currentPeriod.id,
 					depositCents: depositAmount,
 					hash
 				}
@@ -158,7 +163,8 @@ export const actions: Actions = {
 				// Create transaction
 				await prisma.transaction.create({
 					data: {
-						userId: 'demo-user-id', // TODO: Get from session
+						userId,
+						periodId: currentPeriod.id,
 						fundId: allocation.fundId,
 						type: 'ALLOCATION',
 						amountCents: allocation.amount,

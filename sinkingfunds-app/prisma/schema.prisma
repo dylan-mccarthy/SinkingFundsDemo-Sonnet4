@@ -72,19 +72,21 @@ model AllocationRule {
 }
 
 model AllocationRun {
-  id           String   @id @default(cuid())
-  userId       String
-  periodId     String
-  depositCents Int
-  executedAt   DateTime @default(now())
-  hash         String
+  id              String            @id @default(cuid())
+  userId          String
+  periodId        String
+  depositCents    Int
+  executedAt      DateTime          @default(now())
+  hash            String
+  AllocationLine  AllocationLine[]
 }
 
 model AllocationLine {
-  id              String @id @default(cuid())
+  id              String        @id @default(cuid())
   allocationRunId String
   fundId          String
   amountCents     Int
+  AllocationRun   AllocationRun @relation(fields: [allocationRunId], references: [id])
 }
 
 model Transaction {

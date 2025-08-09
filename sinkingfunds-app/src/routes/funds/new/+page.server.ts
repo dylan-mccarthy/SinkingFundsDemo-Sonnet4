@@ -1,4 +1,4 @@
-import { prisma } from '$lib/server/prisma';
+import { prisma } from '$lib/db';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions } from './$types';
 
