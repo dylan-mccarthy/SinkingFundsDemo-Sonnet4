@@ -1,0 +1,22 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import '@skeletonlabs/skeleton/styles/skeleton.css';
+@import '@skeletonlabs/skeleton/themes/theme-skeleton.css';
+@import '@fontsource/fira-mono';
+
+html, body { 
+	@apply h-full overflow-hidden; 
+}
+
+/* Custom utilities for the sinking funds app */
+.visually-hidden {
+	border: 0;
+	clip: rect(0 0 0 0);
+	height: auto;
+	margin: 0;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+}
