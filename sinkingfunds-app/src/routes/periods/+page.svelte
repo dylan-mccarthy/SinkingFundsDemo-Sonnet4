@@ -6,7 +6,7 @@
 	let { data }: { data: PageData } = $props();
 
 	// Form state
-	let depositAmount = $state(data.monthlyDeposit);
+	let depositAmount = $state(data.monthlyDeposit ? data.monthlyDeposit / 100 : 0.0); // Convert cents to dollars
 	let isLoading = $state(false);
 
 	// Helper functions
@@ -113,16 +113,17 @@
 						<label for="depositAmount" class="label"> Monthly Deposit Amount </label>
 						<input
 							id="depositAmount"
-							name="depositCents"
 							type="number"
 							bind:value={depositAmount}
 							min="0"
-							step="100"
+							step="0.01"
 							class="input"
-							placeholder="e.g., 300000 for $3,000.00"
+							placeholder="e.g., 3000.00"
 						/>
+						<!-- Hidden field to convert dollars to cents -->
+						<input type="hidden" name="depositCents" value={Math.round(depositAmount * 100)} />
 						<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-							Preview: {formatCurrency(depositAmount)}
+							Preview: {formatCurrency(Math.round(depositAmount * 100))}
 						</p>
 					</div>
 					<div class="flex items-end">

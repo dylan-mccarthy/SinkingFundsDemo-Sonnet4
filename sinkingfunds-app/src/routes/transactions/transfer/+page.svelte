@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatCurrency } from '$lib/types';
+	import { formatCurrency, parseCurrency, centsToString } from '$lib/types';
 	import type { PageData } from './$types';
 	import { enhance } from '$app/forms';
 
@@ -8,7 +8,7 @@
 	// Form state
 	let fromFundId = $state('');
 	let toFundId = $state('');
-	let transferAmount = $state(0);
+	let transferAmount = $state(0.0); // Now in dollars
 	let note = $state('');
 	let isLoading = $state(false);
 
@@ -112,22 +112,23 @@
 
 			<!-- Transfer Amount -->
 			<div>
-				<label for="amount" class="block text-sm font-medium text-gray-700 mb-2">
-					Transfer Amount (in cents)
+				<label for="amount" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+					Transfer Amount (in dollars)
 				</label>
 				<input
 					id="amount"
-					name="amountCents"
 					type="number"
 					bind:value={transferAmount}
-					min="1"
-					max={sourceBalance}
-					step="1"
+					min="0.01"
+					max={sourceBalance / 100}
+					step="0.01"
 					required
-					class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-					placeholder="e.g., 5000 for $50.00"
+					class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+					placeholder="e.g., 50.00"
 				/>
-				<div class="flex justify-between text-sm text-gray-500 mt-1">
+				<!-- Hidden field to convert dollars to cents -->
+				<input type="hidden" name="amountCents" value={Math.round(transferAmount * 100)} />
+				<div class="flex justify-between text-sm text-gray-500 dark:text-gray-400 mt-1">
 					<span>Preview: {formatCurrency(transferAmount)}</span>
 					{#if fromFundId && transferAmount > 0}
 						<span>

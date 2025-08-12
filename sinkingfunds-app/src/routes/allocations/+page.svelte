@@ -5,13 +5,13 @@
 	let { data }: { data: PageData } = $props();
 
 	// Preview calculation state - using $state for Svelte 5 reactivity
-	let previewDepositAmount = $state(data.monthlyDeposit);
+	let previewDepositAmount = $state(data.monthlyDeposit ? data.monthlyDeposit / 100 : 0.0); // Convert cents to dollars
 	let previewResults = $state<any[]>([]);
 
 	// Calculate allocation preview
 	function calculatePreview() {
 		previewResults = [];
-		let remainingAmount = previewDepositAmount;
+		let remainingAmount = Math.round(previewDepositAmount * 100); // Convert dollars to cents for calculation
 
 		// Sort rules by priority
 		const sortedRules = [...data.allocationRules].sort((a, b) => a.priority - b.priority);
@@ -26,7 +26,7 @@
 				amount = Math.min(rule.fixedCents, remainingAmount);
 			} else if (rule.mode === 'PERCENT' && rule.percentBp) {
 				// percentBp is basis points (100 basis points = 1%)
-				amount = Math.floor((previewDepositAmount * rule.percentBp) / 10000);
+				amount = Math.floor((Math.round(previewDepositAmount * 100) * rule.percentBp) / 10000);
 				amount = Math.min(amount, remainingAmount);
 			}
 
@@ -133,11 +133,13 @@
 				type="number"
 				bind:value={previewDepositAmount}
 				min="0"
-				step="100"
+				step="0.01"
 				class="input max-w-xs"
-				placeholder="Enter amount in cents"
+				placeholder="e.g., 1500.00"
 			/>
-			<p class="text-sm text-gray-500 mt-1">Amount in cents (e.g., 150000 = $1,500.00)</p>
+			<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+				Enter amount in dollars (e.g., 1500.00 = $1,500.00)
+			</p>
 		</div>
 
 		{#if previewResults.length > 0}
@@ -186,19 +188,33 @@
 		<p class="text-gray-600 dark:text-gray-400 mb-4">
 			Run the allocation process with your current rules to distribute funds to your sinking funds.
 		</p>
-		<form method="POST" action="?/runAllocation" class="space-y-4">
+		<form
+			method="POST"
+			action="?/runAllocation"
+			class="space-y-4"
+			onsubmit={() => {
+				const hiddenInput = document.querySelector('input[name=depositAmount]') as HTMLInputElement;
+				const displayInput = document.getElementById('deposit-amount') as HTMLInputElement;
+				if (hiddenInput && displayInput) {
+					hiddenInput.value = Math.round(parseFloat(displayInput.value || '0') * 100).toString();
+				}
+			}}
+		>
 			<div>
-				<label for="deposit-amount" class="label">Deposit amount (in cents):</label>
+				<label for="deposit-amount" class="label">Deposit amount:</label>
 				<input
 					id="deposit-amount"
 					type="number"
-					name="depositAmount"
-					value={data.monthlyDeposit}
+					name="depositAmountDisplay"
+					value={(data.monthlyDeposit / 100).toFixed(2)}
 					min="0"
-					step="100"
+					step="0.01"
 					required
 					class="input max-w-xs"
+					placeholder="100.50"
 				/>
+				<!-- Hidden field to convert to cents for server -->
+				<input type="hidden" name="depositAmount" />
 			</div>
 			<button type="submit" class="btn btn-primary">
 				<span>▶️</span>

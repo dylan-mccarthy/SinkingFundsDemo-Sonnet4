@@ -7,7 +7,7 @@
 	// Form state - using $state for Svelte 5 reactivity
 	let selectedFundId = $state('');
 	let allocationMode = $state('FIXED');
-	let fixedAmount = $state(0);
+	let fixedAmount = $state(0.0); // Now in dollars
 	let percentAmount = $state(10.0);
 	let priority = $state(1);
 </script>
@@ -38,8 +38,8 @@
 			</div>
 
 			<!-- Allocation Mode -->
-			<div>
-				<label class="label">Allocation Mode</label>
+			<fieldset>
+				<legend class="label">Allocation Mode</legend>
 				<div class="space-y-2">
 					<label class="flex items-center space-x-2">
 						<input
@@ -62,25 +62,26 @@
 						<span>Percentage of Deposit</span>
 					</label>
 				</div>
-			</div>
+			</fieldset>
 
 			<!-- Fixed Amount Input -->
 			{#if allocationMode === 'FIXED'}
 				<div>
-					<label for="fixedAmount" class="label">Fixed Amount (in cents)</label>
+					<label for="fixedAmount" class="label">Fixed Amount (in dollars)</label>
 					<input
 						id="fixedAmount"
 						type="number"
-						name="fixedCents"
 						bind:value={fixedAmount}
 						min="0"
-						step="100"
+						step="0.01"
 						required={allocationMode === 'FIXED'}
 						class="input"
-						placeholder="e.g., 50000 for $500.00"
+						placeholder="e.g., 500.00"
 					/>
-					<p class="text-sm text-gray-500 mt-1">
-						Preview: {formatCurrency(fixedAmount)}
+					<!-- Hidden field to convert dollars to cents -->
+					<input type="hidden" name="fixedCents" value={Math.round(fixedAmount * 100)} />
+					<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+						Preview: {formatCurrency(Math.round(fixedAmount * 100))}
 					</p>
 				</div>
 			{/if}
@@ -92,7 +93,6 @@
 					<input
 						id="percentAmount"
 						type="number"
-						name="percentBp"
 						bind:value={percentAmount}
 						min="0"
 						max="100"

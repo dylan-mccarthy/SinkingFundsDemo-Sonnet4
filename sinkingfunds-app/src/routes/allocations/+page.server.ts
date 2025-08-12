@@ -1,6 +1,5 @@
 import { prisma } from '$lib/db';
 import { getCurrentPeriod } from '$lib/periods';
-import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 import { createHash } from 'crypto';
 

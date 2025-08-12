@@ -69,11 +69,8 @@ export const actions: Actions = {
 				}
 			});
 
-			throw redirect(302, '/allocations');
+			redirect(302, '/allocations');
 		} catch (error) {
-			if (error instanceof Response) {
-				throw error; // Re-throw redirect
-			}
 			console.error('Create rule error:', error);
 			return { error: 'Failed to create allocation rule' };
 		}
